@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#26070d">
+<title>Untuk Kamu ♡</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+<div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+<header class="topbar">
+  <span>♡ UNTUK KAMU</span>
+  <span class="topbar-right">SEBUAH KENANGAN</span>
+</header>
+
+<main>
+  <!-- PEMBUKA -->
+  <section class="screen hero active" id="home">
+    <p class="eyebrow">SEBUAH HAL KECIL DARI HATIKU</p>
+    <h1>Untuk <span>Kesayanganku</span></h1>
+    <p class="lead">Ada beberapa kenangan yang ingin kusimpan,<br>dan beberapa kata yang ingin kusampaikan.</p>
+    <button class="primary-btn" onclick="openEnvelope()">Buka surat kecilku <span>♡</span></button>
+
+    <div class="envelope-wrap" onclick="openEnvelope()" role="button" tabindex="0" aria-label="Buka amplop">
+      <div class="envelope" id="envelope">
+        <div class="letter-paper">
+          <span>Untukmu,</span>
+          <span>yang selalu punya tempat</span>
+          <span>di dalam hatiku ♡</span>
+        </div>
+        <div class="env-back"></div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <div class="wax">♡</div>
+      </div>
+    </div>
+    <p class="tiny-hint">Sentuh amplopnya untuk membuka</p>
+
+    <div class="intro-letter" id="introLetter">
+      <h2>Hai, <span>orang favoritku.</span></h2>
+      <p>Halaman ini kubuat khusus untukmu. Isinya sederhana, tapi setiap bagiannya punya sedikit cerita tentang kita.</p>
+      <p>Terima kasih sudah hadir dan membuat hari-hari biasa terasa lebih berarti.</p>
+      <button class="primary-btn" onclick="showScreen('menu')">Lihat kejutan kita <span>→</span></button>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="screen menu-screen" id="menu">
+    <button class="back-btn" onclick="showScreen('home')">← Kembali</button>
+    <p class="eyebrow">PILIH SESUATU UNTUK DIBUKA</p>
+    <h2 class="section-title">Kejutan <span>kecil untukmu</span></h2>
+    <p class="lead compact">Setiap tombol menyimpan satu bagian dari cerita kita.</p>
+    <div class="menu-grid">
+      <button class="menu-card" onclick="showScreen('gallery')"><span class="card-icon">♡</span><b>Foto berharga</b><small>Kumpulan momen</small></button>
+      <button class="menu-card" onclick="showScreen('film')"><span class="card-icon">▶</span><b>Video Kenangan</b><small>Putar kembali</small></button>
+      <button class="menu-card" onclick="showScreen('song')"><span class="card-icon">♫</span><b>Lagu Kita</b><small>Untuk didengarkan</small></button>
+      <button class="menu-card" onclick="showScreen('gift')"><span class="card-icon">✧</span><b>Hadiah Kecil</b><small>Ada pesan untukmu</small></button>
+    </div>
+    <p class="handwritten menu-note">Dibuat dengan penuh sayang ♡</p>
+  </section>
+
+  <!-- GALERI -->
+  <section class="screen" id="gallery">
+    <button class="back-btn" onclick="showScreen('menu')">← Kembali</button>
+    <p class="eyebrow">HAL INDAH TENTANGMU</p>
+    <h2 class="section-title">Kenangan <span>terindah</span></h2>
+    <p class="lead compact">Tekan foto untuk melihatnya lebih dekat.</p>
+    <div class="gallery">
+      <figure><img src="1.png" alt="Kenangan pertama" onclick="viewPhoto(this)"><figcaption>Indah Nya Matamu ♡</figcaption></figure>
+      <figure><img src="2.png" alt="Kenangan kedua" onclick="viewPhoto(this)"><figcaption>Anggun Nya Rambutmu</figcaption></figure>
+      <figure><img src="3.png" alt="Kenangan ketiga" onclick="viewPhoto(this)"><figcaption>Lembut Nya Suaramu</figcaption></figure>
+      <figure><img src="4.png" alt="Kenangan keempat" onclick="viewPhoto(this)"><figcaption>Senyum favoritku</figcaption></figure>
+      <figure><img src="5.png" alt="Kenangan kelima" onclick="viewPhoto(this)"><figcaption>Wajah Cantikmu</figcaption></figure>
+      <figure><img src="6.png" alt="Kenangan keenam" onclick="viewPhoto(this)"><figcaption>Senyum Manismu</figcaption></figure>
+    </div>
+    <p class="tiny-hint">Semua Tentangmu Berarti Bagiku</p>.</p>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="screen" id="film">
+    <button class="back-btn" onclick="showScreen('menu')">← Kembali</button>
+    <p class="eyebrow">MOMEN YANG INGIN KUKENANG</p>
+    <h2 class="section-title">PESANKU</h2> <span>UNTUKMU</span></h2>
+    <p class="lead compact">Simpan dan putar kembali momen kesayanganmu.</p>
+    <div class="media-frame">
+      <video id="memoryVideo" controls playsinline preload="metadata">
+        <source src="vidio.mp4" type="video/mp4">
+        Perambanmu belum mendukung video.
+      </video>
+    </div>
+    <p class="tiny-hint">Letakkan video bernama <b>vidio.mp4</b> di folder yang sama dengan index.html.</p>
+  </section>
+
+  <!-- MUSIK -->
+  <section class="screen" id="song">
+    <button class="back-btn" onclick="showScreen('menu')">← Kembali</button>
+    <p class="eyebrow">LAGU YANG MENGINGATKANKU PADAMU</p>
+    <h2 class="section-title">Lagu <span>kita</span></h2>
+    <div class="record"><div class="record-label">♡</div></div>
+    <audio id="memorySong" controls preload="metadata">
+      <source src="SpotiDown.App - penjaga hati - Nadhif Basalamah.mp3" type="audio/mpeg">
+      Perambanmu belum mendukung audio.
+    </audio>
+    <p class="handwritten">Sebuah lagu, sebuah kenangan, dan kamu.</p>
+    <p class="tiny-hint"><b></b> .</p>
+  </section>
+
+  <!-- HADIAH -->
+  <section class="screen" id="gift">
+    <button class="back-btn" onclick="showScreen('menu')">← Kembali</button>
+    <p class="eyebrow">HADIAH KECIL UNTUKMU</p>
+    <h2 class="section-title">Satu lagi <span>kejutan</span></h2>
+    <button class="gift-button" onclick="revealGift()" aria-label="Buka hadiah">🎁</button>
+    <p class="tiny-hint">Sentuh hadiahnya</p>
+    <div class="gift-note" id="giftNote">
+      <h3>Kamu adalah <span>favoritku.</span></h3>
+      <p>Di antara begitu banyak hal indah di dunia ini, aku bersyukur bisa mengenalmu. Semoga kita terus punya alasan untuk tersenyum dan menciptakan kenangan baru.</p>
+      <p class="handwritten">Aku sayang kamu ♡</p>
+    </div>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" onclick="closePhoto()">
+  <button class="lightbox-close" aria-label="Tutup" onclick="closePhoto()">×</button>
+  <img id="lightboxImage" alt="Foto kenangan diperbesar">
+</div>
+
+<footer>DIRANGKAI DENGAN CINTA <span>♡</span></footer>
+
+<script>
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('active'));
+  const target = document.getElementById(id);
+  if (target) target.classList.add('active');
+  document.getElementById('lightbox').classList.remove('show');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  // Hentikan media saat berpindah bagian agar tidak terus berjalan di latar.
+  document.querySelectorAll('audio, video').forEach(media => media.pause());
+}
+
+function openEnvelope() {
+  const envelope = document.getElementById('envelope');
+  envelope.classList.add('opened');
+  document.getElementById('introLetter').classList.add('visible');
+}
+
+function revealGift() {
+  document.getElementById('giftNote').classList.toggle('visible');
+}
+
+function viewPhoto(img) {
+  document.getElementById('lightboxImage').src = img.src;
+  document.getElementById('lightbox').classList.add('show');
+}
+
+function closePhoto() {
+  document.getElementById('lightbox').classList.remove('show');
+}
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closePhoto();
+});
+
+// Bintang kecil dekoratif
+const sparkleArea = document.getElementById('sparkles');
+for (let i = 0; i < 32; i++) {
+  const star = document.createElement('span');
+  star.className = 'sparkle';
+  star.textContent = '✦';
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  star.style.animationDelay = Math.random() * 4 + 's';
+  sparkleArea.appendChild(star);
+}
+</script>
+</body>
+</html>
